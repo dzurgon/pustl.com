@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People's University STL</title>
+  <meta name="description" content="A small collection of course projects from St. Louis.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a33b32'/%3E%3Cpath d='M7 27 C9 6 23 6 25 27' fill='none' stroke='%23fbf8f1' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fbf8f1;
+      --ink: #2b2622;
+      --muted: #6f655b;
+      --rule: #e2d9c8;
+      --red: #a33b32;
+      --red-soft: #f3e3dc;
+      --arch: #fbf8f1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #1c1917;
+        --ink: #ebe4d8;
+        --muted: #a69b8d;
+        --rule: #3a332d;
+        --red: #d77a6c;
+        --red-soft: #3a2420;
+        --arch: #1c1917;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      line-height: 1.55;
+      font-feature-settings: "liga", "onum";
+    }
+
+    .banner {
+      background: var(--red);
+      color: var(--arch);
+    }
+    .banner svg {
+      display: block;
+      width: 100%;
+      max-width: 38rem;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    main {
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem 4rem;
+    }
+
+    h1 {
+      font-weight: 500;
+      font-size: 2.4rem;
+      line-height: 1.15;
+      letter-spacing: 0.005em;
+      margin: 0 0 0.4rem;
+    }
+    .lede {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .fleuron {
+      text-align: center;
+      color: var(--red);
+      margin: 2.5rem 0 2rem;
+      font-size: 1.1rem;
+      letter-spacing: 0.6em;
+      padding-left: 0.6em; /* balance letter-spacing */
+      user-select: none;
+    }
+
+    h2 {
+      font-weight: 400;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+    }
+
+    ol.projects {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: proj;
+    }
+    ol.projects li {
+      counter-increment: proj;
+      position: relative;
+      padding: 0 0 1.6rem 2.2rem;
+    }
+    ol.projects li::before {
+      content: counter(proj, lower-roman) ".";
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+      color: var(--red);
+      font-style: italic;
+    }
+    .title {
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .note {
+      font-style: italic;
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+    .blurb { margin: 0.25rem 0 0.35rem; }
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      background-image: linear-gradient(var(--red-soft), var(--red-soft));
+      background-size: 100% 0.35em;
+      background-position: 0 88%;
+      background-repeat: no-repeat;
+      transition: background-size 0.15s ease;
+    }
+    a:hover, a:focus-visible { background-size: 100% 0.9em; }
+    a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .go { font-size: 1.05rem; }
+    .go a { color: var(--red); background: none; }
+    .go a:hover, .go a:focus-visible { text-decoration: underline; text-underline-offset: 0.18em; }
+
+    footer {
+      border-top: 1px solid var(--rule);
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @media (max-width: 30rem) {
+      body { font-size: 1.15rem; }
+      h1 { font-size: 2rem; }
+      main { padding-top: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="banner" aria-hidden="true">
+    <!-- Gateway Arch: a weighted catenary, drawn as two strokes (outer + inner edge) closed into a ribbon. -->
+    <svg viewBox="0 0 600 220" role="img" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- distant skyline / riverbank -->
+      <path d="M40 196 H560" stroke-width="2" opacity="0.55"/>
+      <path d="M118 196 v-16 h14 v16 M140 196 v-24 h10 v24 M430 196 v-20 h12 v20 M452 196 v-12 h16 v12" stroke-width="1.6" opacity="0.45"/>
+      <!-- the arch -->
+      <path d="M232 196 C240 120 268 34 300 30 C332 34 360 120 368 196" stroke-width="3"/>
+      <path d="M248 196 C255 128 278 48 300 45 C322 48 345 128 352 196" stroke-width="1.6"/>
+      <!-- river -->
+      <path d="M60 208 q15 -4 30 0 t30 0 M480 208 q15 -4 30 0 t30 0" stroke-width="1.4" opacity="0.4"/>
+    </svg>
+  </header>
+
+  <main>
+    <h1>People's University STL</h1>
+    <p class="lede">A small shelf of course projects, made in and about St.&nbsp;Louis.</p>
+
+    <div class="fleuron" aria-hidden="true">&#x2766;</div>
+
+    <section aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+      <ol class="projects">
+        <li>
+          <p class="title"><a href="/stltornado/">Tornado Signals, Data &amp; Equity</a> <span class="note">final project</span></p>
+          <p class="blurb">How the May 2025 tornado's damage fell across St.&nbsp;Louis neighborhoods, read against census data on who lives there.</p>
+          <p class="go"><a href="/stltornado/">Read the story &rarr;</a></p>
+        </li>
+        <li>
+          <p class="title"><a href="/redistricting-mo/">Missouri Redistricting</a> <span class="note">draft MVP, Social Choice Systems final</span></p>
+          <p class="blurb">Mapping what the 2025 mid-census congressional redistricting plan would mean for Missouri voters.</p>
+          <p class="go"><a href="/redistricting-mo/">See the draft &rarr;</a></p>
+        </li>
+      </ol>
+    </section>
+
+    <footer>pustl.com &middot; St.&nbsp;Louis, Missouri</footer>
+  </main>
+</body>
+</html>
